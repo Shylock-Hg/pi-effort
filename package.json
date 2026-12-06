@@ -1,6 +1,6 @@
 {
   "name": "pi-extension-effort",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Select reasoning effort for the active Pi model",
   "repository": {
     "type": "git",
