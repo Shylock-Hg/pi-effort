@@ -9,6 +9,9 @@
   "files": ["extensions/"],
   "type": "module",
   "keywords": ["pi-package"],
+  "scripts": {
+    "test": "node --test"
+  },
   "dependencies": {
     "proper-lockfile": "4.1.2",
     "write-file-atomic": "^6.0.0"
