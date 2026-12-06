@@ -1,0 +1,38 @@
+name: Stage npm release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  publish:
+    if: forgejo.repository == 'shylock/pi-effort' && !forgejo.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: https://data.forgejo.org/actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.23.0' # Bundles npm with staged publishing support.
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Validate release tag
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [[ "$FORGEJO_REF_NAME" != "v$version" ]]; then
+            echo "Release tag $FORGEJO_REF_NAME must match package.json version $version (expected v$version)." >&2
+            exit 1
+          fi
+
+      - name: Stage release on npm
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          : "${NODE_AUTH_TOKEN:?Set the NPM_TOKEN Forgejo Actions secret to an npm stage-only access token}"
+          npm stage publish --access public
