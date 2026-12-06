@@ -12,7 +12,7 @@ pi install npm:pi-extension-effort
 Or install directly from git:
 
 ```sh
-pi install https://forgejo.shylockhg.me/shylock/pi-effort.git
+pi install https://github.com/Shylock-Hg/pi-effort.git
 ```
 
 For a one-off run from a local checkout, use `pi -e ./extensions/effort.ts`.
