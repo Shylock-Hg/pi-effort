@@ -15,20 +15,27 @@ Or install directly from git:
 pi install https://github.com/Shylock-Hg/pi-effort.git
 ```
 
-For a one-off run from a local checkout, use `pi -e ./extensions/effort.ts`.
+For a one-off run from a local checkout, install dependencies and load the extension:
+
+```sh
+npm install --legacy-peer-deps
+pi -e ./extensions/effort.ts
+```
 
 ## Use
 
-- Run `/effort` and choose a level. Press Esc to cancel.
+- Run `/effort` and press Enter to apply the highlighted level for this session.
+  Press Ctrl+S in the picker to apply it and save it as the default for the
+  active model. Press Esc to cancel.
 - Run `/effort high` to set a supported level directly.
-- Press Ctrl+S in the prompt editor to reset the active model's effort. Pi uses
-  the scoped model's configured effort, the per-model setting, or the global
-  default, in that order. With no configured default, Pi uses `medium`, subject
-  to the model's supported levels. Older Pi versions may show an upgrade notice
-  when you press Ctrl+S. You can still use `/effort` to select a level.
 
-The selection applies to the current session. When you resume a saved session,
-Pi restores its selected level.
+Ctrl+S saves to Pi's global `modelThinkingLevels` settings under the model's
+`provider/modelId`. On later model switches, a trusted project's per-model
+override takes precedence over the global default. Older Pi versions may require
+an upgrade to save defaults. When you resume a saved session, Pi restores its
+selected level.
+
+SDK-hosted sessions need Pi's file-backed settings manager to save defaults.
 
 ## Release
 
