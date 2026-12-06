@@ -1,0 +1,14 @@
+{
+  "name": "pi-effort",
+  "version": "0.1.0",
+  "description": "Select reasoning effort for the active Pi model",
+  "type": "module",
+  "keywords": ["pi-package"],
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/effort.ts"]
+  }
+}
