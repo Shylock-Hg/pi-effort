@@ -1,9 +1,15 @@
-# pi-effort
+# pi-extension-effort
 
 `/effort` opens a reasoning effort picker for the active model in the Pi coding
 agent. The picker shows the current level and the levels the model supports.
 
 ## Install
+
+```sh
+pi install npm:pi-extension-effort
+```
+
+Or install directly from git:
 
 ```sh
 pi install https://forgejo.shylockhg.me/shylock/pi-effort.git

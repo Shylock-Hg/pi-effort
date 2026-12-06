@@ -1,7 +1,11 @@
 {
-  "name": "pi-effort",
+  "name": "pi-extension-effort",
   "version": "0.1.0",
   "description": "Select reasoning effort for the active Pi model",
+  "repository": {
+    "type": "git",
+    "url": "https://forgejo.shylockhg.me/shylock/pi-effort.git"
+  },
   "type": "module",
   "keywords": ["pi-package"],
   "peerDependencies": {
